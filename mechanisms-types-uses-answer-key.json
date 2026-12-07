@@ -1,0 +1,598 @@
+[
+  {
+    "question_id": 1,
+    "kind": "mcq",
+    "image": "images/pear_oval_cam_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Pear / Oval Cam"
+      }
+    ],
+    "why": "Large Dwell, short rise and fall Motion"
+  },
+  {
+    "question_id": 2,
+    "kind": "mcq",
+    "image": "images/cam_and_follower_general_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Cam and Follower (General)"
+      }
+    ],
+    "why": "• Converts rotary to reciprocating motion\n• Output motion depends on cam shape"
+  },
+  {
+    "question_id": 3,
+    "kind": "mcq",
+    "image": "images/helical_cut_gears_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Helical cut gears"
+      }
+    ],
+    "why": "Change direction of rotation\nChange Speed or torque between rotating shafts"
+  },
+  {
+    "question_id": 4,
+    "kind": "multi",
+    "image": "images/reverse_motion_linkage_z_linkage_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Like any lever, the distance moved or force generated depends on the position of the fulcrum relative to load and effort."
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Changes a pull force into a pushing force or vice versa"
+      }
+    ],
+    "why": "Answer: Reverse Motion linkage (Z Linkage)"
+  },
+  {
+    "question_id": 5,
+    "kind": "multi",
+    "image": "images/crank_and_slotted_lever_mechanism_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Converts rotary into oscillating motion"
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "The position of the pivot of the lever affects the amount (angle) of oscillating motion produced)"
+      }
+    ],
+    "why": "Answer: crank and Slotted lever mechanism"
+  },
+  {
+    "question_id": 6,
+    "kind": "mcq",
+    "image": "images/crank_and_slider_2.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Crank and Slider"
+      }
+    ],
+    "why": "• Converts rotary to reciprocating motion, or vice versa."
+  },
+  {
+    "question_id": 7,
+    "kind": "mcq",
+    "image": "images/lead_screw_mechanism_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Lead Screw Mechanism"
+      }
+    ],
+    "why": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"
+  },
+  {
+    "question_id": 8,
+    "kind": "multi",
+    "image": "images/idler_gear_system_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Has no effect on overall ratio of gears if placed between 2 other gears. Only preserves direction of rotation"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Preserve Rotary Motion direction between input and output of a gear box"
+      }
+    ],
+    "why": "Answer: Idler Gear System"
+  },
+  {
+    "question_id": 9,
+    "kind": "mcq",
+    "image": "images/snail_drop_cam_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Snail / Drop Cam"
+      }
+    ],
+    "why": "Gradual Rise, Sudden Fall motion of follower"
+  },
+  {
+    "question_id": 10,
+    "kind": "multi",
+    "image": "images/bevel_mitre_gear_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "• Conical shaped gears\n• Teeth cut at an angle."
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"
+      }
+    ],
+    "why": "Answer: Bevel / Mitre Gear"
+  },
+  {
+    "question_id": 11,
+    "kind": "multi",
+    "image": "images/crank_and_slider_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Converts rotary to reciprocating motion, or vice versa."
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "In an car engine, it converts reciprocating to rotary, In an air or water pump, it converts rotary to reciprocating."
+      }
+    ],
+    "why": "Answer: Crank and Slider"
+  },
+  {
+    "question_id": 12,
+    "kind": "multi",
+    "image": "images/compound_gear_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Produces a higher gear ratio in smaller physical footprint than using just spur gears joined in a line."
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Two or more gears fixed to same shaft\nMultiplies torque or speed significantly compared to single set of gears"
+      }
+    ],
+    "why": "Answer: Compound Gear"
+  },
+  {
+    "question_id": 13,
+    "kind": "mcq",
+    "image": "images/eccentric_off_centre_cam_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Eccentric / Off centre Cam"
+      }
+    ],
+    "why": "Constant speed output of follower"
+  },
+  {
+    "question_id": 14,
+    "kind": "multi",
+    "image": "images/snail_drop_cam_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Used In",
+        "text": "• Engines (open and close the valves)\n• Automated machinery\n*Mechanical toys"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Gradual Rise, Sudden Fall motion of follower"
+      }
+    ],
+    "why": "Answer: Snail / Drop Cam"
+  },
+  {
+    "question_id": 15,
+    "kind": "mcq",
+    "image": "images/worm_and_worm_gear_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Worm and Worm Gear"
+      }
+    ],
+    "why": "Rotary motion changes through 90°\nLarge speed reduction\n and very high torque output in a compact space"
+  },
+  {
+    "question_id": 16,
+    "kind": "multi",
+    "image": "images/eccentric_off_centre_cam_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Constant speed output of follower"
+      }
+    ],
+    "why": "Answer: Eccentric / Off centre Cam"
+  },
+  {
+    "question_id": 17,
+    "kind": "multi",
+    "image": "images/sprocket_and_chain_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Transfers rotary motion between parallel shafts that are a large distance apart"
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "Doesn’t slip.\nChain can also drive gears if needed\nInput and output gears rotate the same direction"
+      }
+    ],
+    "why": "Answer: Sprocket and Chain"
+  },
+  {
+    "question_id": 18,
+    "kind": "multi",
+    "image": "images/lead_screw_mechanism_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "Generally only one-way (cannot be back driven).This is useful as a safety mechanism, or for applying constant torque that doesn’t slip (e.g. a bench vice)"
+      }
+    ],
+    "why": "Answer: Lead Screw Mechanism"
+  },
+  {
+    "question_id": 19,
+    "kind": "multi",
+    "image": "images/simple_1st_class_lever_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Changes distance moved, or force between effort and load depending on position of fulcrum"
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "If the load is nearer to the fulcrum than the effort, this increases Mechanical advantage"
+      }
+    ],
+    "why": "Answer: Simple 1st Class lever"
+  },
+  {
+    "question_id": 20,
+    "kind": "mcq",
+    "image": "images/ratchet_and_pawl_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Ratchet and Pawl"
+      }
+    ],
+    "why": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"
+  },
+  {
+    "question_id": 21,
+    "kind": "mcq",
+    "image": "images/reverse_motion_linkage_z_linkage_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Reverse Motion linkage (Z Linkage)"
+      }
+    ],
+    "why": "Changes a pull force into a pushing force or vice versa"
+  },
+  {
+    "question_id": 22,
+    "kind": "mcq",
+    "image": "images/parallel_motion_linkage_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Parallel Motion Linkage"
+      }
+    ],
+    "why": "Keeps two objects parallel at all times"
+  },
+  {
+    "question_id": 23,
+    "kind": "multi",
+    "image": "images/ratchet_and_pawl_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "Can be both round, or straight in design depending on application."
+      }
+    ],
+    "why": "Answer: Ratchet and Pawl"
+  },
+  {
+    "question_id": 24,
+    "kind": "mcq",
+    "image": "images/bell_crank_mechanism_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Bell Crank Mechanism"
+      }
+    ],
+    "why": "Converts linear motion through 90 degrees"
+  },
+  {
+    "question_id": 25,
+    "kind": "mcq",
+    "image": "images/compound_gear_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Compound Gear"
+      }
+    ],
+    "why": "Two or more gears fixed to same shaft\nMultiplies torque or speed significantly compared to single set of gears"
+  },
+  {
+    "question_id": 26,
+    "kind": "multi",
+    "image": "images/bell_crank_mechanism_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Used In",
+        "text": "Bell ringing systems"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Converts linear motion through 90 degrees"
+      }
+    ],
+    "why": "Answer: Bell Crank Mechanism"
+  },
+  {
+    "question_id": 27,
+    "kind": "multi",
+    "image": "images/rack_and_pinion_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Converts rotary to linear motion\n• Can also convert linear to rotary motion.\n• Can increase force depending on gear size"
+      },
+      {
+        "label": "Special or Unique Features",
+        "text": "The linear distance moved = Pi x Diameter of the pinion gear"
+      }
+    ],
+    "why": "Answer: Rack and Pinion"
+  },
+  {
+    "question_id": 28,
+    "kind": "multi",
+    "image": "images/worm_and_worm_gear_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Smooth and quiet drive.\nCannot be back driven which is a useful safety feature for thin"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Rotary motion changes through 90°\nLarge speed reduction\n and very high torque output in a compact space"
+      }
+    ],
+    "why": "Answer: Worm and Worm Gear"
+  },
+  {
+    "question_id": 29,
+    "kind": "multi",
+    "image": "images/cam_and_follower_general_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Different types of follower include roller, mushroom, knife edge, flat, point and have different levels of accuracy and friction.\nAlways draw guides!"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "• Converts rotary to reciprocating motion\n• Output motion depends on cam shape"
+      }
+    ],
+    "why": "Answer: Cam and Follower (General)"
+  },
+  {
+    "question_id": 30,
+    "kind": "mcq",
+    "image": "images/simple_1st_class_lever_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Simple 1st Class lever"
+      }
+    ],
+    "why": "Changes distance moved, or force between effort and load depending on position of fulcrum"
+  },
+  {
+    "question_id": 31,
+    "kind": "mcq",
+    "image": "images/spur_gear_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Spur Gear"
+      }
+    ],
+    "why": "Transfers rotary motion between parallel shafts\nCan be used to change speed or torque of rotating shafts\n Reverses direction of rotation"
+  },
+  {
+    "question_id": 32,
+    "kind": "multi",
+    "image": "images/helical_cut_gears_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "They are quieter than straight cut, though not as strong."
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Change direction of rotation\nChange Speed or torque between rotating shafts"
+      }
+    ],
+    "why": "Answer: Helical cut gears"
+  },
+  {
+    "question_id": 33,
+    "kind": "multi",
+    "image": "images/spur_gear_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Don’t slip like pulleys or belts.\nUsually straight cut gears"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Transfers rotary motion between parallel shafts\nCan be used to change speed or torque of rotating shafts\n Reverses direction of rotation"
+      }
+    ],
+    "why": "Answer: Spur Gear"
+  },
+  {
+    "question_id": 34,
+    "kind": "multi",
+    "image": "images/pear_oval_cam_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Used In",
+        "text": "• Engines (open and close the valves)\n• Automated machinery\n*Mechanical toys"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Large Dwell, short rise and fall Motion"
+      }
+    ],
+    "why": "Answer: Pear / Oval Cam"
+  },
+  {
+    "question_id": 35,
+    "kind": "mcq",
+    "image": "images/sprocket_and_chain_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Sprocket and Chain"
+      }
+    ],
+    "why": "• Transfers rotary motion between parallel shafts that are a large distance apart"
+  },
+  {
+    "question_id": 36,
+    "kind": "mcq",
+    "image": "images/crank_and_slotted_lever_mechanism_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "crank and Slotted lever mechanism"
+      }
+    ],
+    "why": "Converts rotary into oscillating motion"
+  },
+  {
+    "question_id": 37,
+    "kind": "mcq",
+    "image": "images/idler_gear_system_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Idler Gear System"
+      }
+    ],
+    "why": "Preserve Rotary Motion direction between input and output of a gear box"
+  },
+  {
+    "question_id": 38,
+    "kind": "multi",
+    "image": "images/parallel_motion_linkage_1.png",
+    "question": "Which statements apply to this mechanism? (Select ALL that apply)",
+    "correct_answers": [
+      {
+        "label": "Special or Unique Features",
+        "text": "Must be fairly"
+      },
+      {
+        "label": "Motion, Speed, Torque, Distance, Force Changes / Conversion",
+        "text": "Keeps two objects parallel at all times"
+      }
+    ],
+    "why": "Answer: Parallel Motion Linkage"
+  },
+  {
+    "question_id": 39,
+    "kind": "mcq",
+    "image": "images/bevel_mitre_gear_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Bevel / Mitre Gear"
+      }
+    ],
+    "why": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"
+  },
+  {
+    "question_id": 40,
+    "kind": "mcq",
+    "image": "images/rack_and_pinion_1.png",
+    "question": "What mechanism is shown?",
+    "correct_answers": [
+      {
+        "label": "",
+        "text": "Rack and Pinion"
+      }
+    ],
+    "why": "• Converts rotary to linear motion\n• Can also convert linear to rotary motion.\n• Can increase force depending on gear size"
+  }
+]
