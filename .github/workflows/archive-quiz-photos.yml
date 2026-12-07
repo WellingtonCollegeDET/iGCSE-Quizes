@@ -1,0 +1,58 @@
+name: Archive quiz photographs
+on:
+  push:
+    paths:
+      - '.github/workflows/archive-quiz-photos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image validation dependency
+        run: python -m pip install Pillow
+      - name: Download and validate all quiz photographs
+        run: |
+          python - <<'PY'
+          import pathlib, re, json, urllib.request, io
+          from PIL import Image
+          p=pathlib.Path('marking-measuring-equipment.html')
+          html=p.read_text()
+          match=re.search(r'const data=(.*?);const \$=id=>',html,re.S)
+          rows=json.loads(match.group(1))
+          dest=pathlib.Path('images/marking-tools')
+          dest.mkdir(parents=True,exist_ok=True)
+          for i,row in enumerate(rows):
+              url=re.search(r'src="([^"]+)"',row[1]).group(1)
+              if not url.startswith(('https://images.openai.com/','https://commons.wikimedia.org/')):
+                  raise ValueError('Unexpected image host')
+              req=urllib.request.Request(url,headers={'User-Agent':'WellyDET classroom resource image archive/1.0'})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  raw=response.read(15000001)
+              if len(raw)>15000000:
+                  raise ValueError('Image too large')
+              img=Image.open(io.BytesIO(raw))
+              img.load()
+              img.thumbnail((900,900))
+              if img.mode in ('RGBA','LA') or 'transparency' in img.info:
+                  rgba=img.convert('RGBA')
+                  bg=Image.new('RGB',rgba.size,'white')
+                  bg.paste(rgba,mask=rgba.getchannel('A'))
+                  img=bg
+              else:
+                  img=img.convert('RGB')
+              local=dest / (str(i+1).zfill(2)+'.jpg')
+              img.save(local,quality=90)
+              row[1]=row[1].replace(url,local.as_posix())
+          p.write_text(html[:match.start(1)]+json.dumps(rows,ensure_ascii=False)+html[match.end(1):])
+          print('Archived',len(rows),'images')
+          PY
+      - name: Commit archived images and local quiz references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/marking-tools marking-measuring-equipment.html
+          git diff --cached --quiet || git commit -m "Archive marking equipment photos locally"
+          git push
