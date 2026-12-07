@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>iGCSE Design Engineering &amp; Technology — Mechanisms: Types &amp; Uses</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #f6f7fb; color: #111; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 16px; margin: 14px 0; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .muted { color:#555; font-size: 13px; line-height:1.4; }
+  .topbar { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+  button { border: 0; border-radius: 10px; padding: 10px 12px; background: #111; color: #fff; cursor:pointer; }
+  button.secondary { background: #e9ebf3; color:#111; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+
+  .qhead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .qnum { font-weight: 750; }
+  .pill { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: #eef1ff; color:#2b3a89; white-space:nowrap; }
+  .prompt { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; margin-top: 10px; }
+  .prompt img { max-width: 360px; width: 100%; border-radius: 12px; border: 1px solid #e6e7ef; background:#fff; }
+
+  .opts { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 720px) { .opts { grid-template-columns: 1fr; } }
+
+  label.opt { display:flex; gap: 10px; align-items:flex-start; padding: 10px; border: 1px solid #e6e7ef; border-radius: 12px; cursor:pointer; user-select:none; }
+  label.opt.correct { border-color: #2b8a3e; background: #eefaf1; }
+  label.opt.wrong { border-color: #c92a2a; background: #fff1f1; }
+
+  .optTitle { font-size: 12px; font-weight: 750; color:#2b3a89; margin-bottom: 4px; }
+  .optText { font-size: 14px; color:#111; white-space: pre-wrap; }
+
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+  .feedback { margin-top: 10px; font-size: 14px; }
+  .feedback.good { color:#2b8a3e; font-weight: 650; }
+  .feedback.bad { color:#c92a2a; font-weight: 650; }
+  details summary { cursor:pointer; }
+
+  .scoreline { margin-top:10px; }
+  .scorefloat { position: fixed; right: 14px; bottom: 14px; background:#fff; border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 13px; color:#111; z-index: 9999; }
+  .scorefloat b { font-weight: 750; }
+</style>
+<link rel="stylesheet" href="wellington-brand.css"><style>.wrap{max-width:1180px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:14px}.header-copy{flex:1;min-width:0}button{background:var(--wc-yellow);color:var(--wc-ink);font-weight:700}button.secondary{background:var(--wc-blue);color:var(--wc-ink)}.pill{background:var(--wc-blue);color:var(--wc-ink)}.optTitle{color:var(--wc-ink)}input{accent-color:var(--wc-ink)}.feedback{padding:8px 10px;border-radius:7px}.feedback:empty{padding:0}.card{box-shadow:none;border:1px solid #ddd}.muted{color:#444}.scorefloat{background:var(--wc-yellow);color:var(--wc-ink);border:1px solid var(--wc-ink)}</style></head>
+<body>
+  <div class="wrap"><header><div class="header-copy"><div class="wc-identity">Design Engineering &amp; Technology<span>Wellington College · Crowthorne</span><span>Created by Rob Winter · December 2026</span></div><a class="quiz-home-link" href="index.html">← Back to all quizzes</a><h1 id="title"></h1><p id="subtitle"></p></div><div class="college-brand"><img src="wellington-logo.svg" alt="Wellington College logo"></div></header>
+    <div class="card">
+      <div class="topbar">
+        <div>
+          
+          
+
+          <div class="muted scoreline">
+            <b>Score:</b> <span id="scoreNow">0</span>/<span id="scoreAttempted">0</span> correct
+            (<span id="scorePct">0</span>%)
+            &nbsp;•&nbsp; <b>Remaining:</b> <span id="scoreRemaining">0</span>
+          </div>
+
+          <div class="muted" style="margin-top:6px;">
+            ✅ Each question is built from a <b>single</b> row: the image + facts are kept together.
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="secondary" id="btnNew">New shuffled quiz</button>
+          <button class="secondary" id="btnReveal">Reveal answers (teacher)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz"></div>
+  </div>
+
+  <div class="scorefloat" id="scoreFloat" aria-live="polite">
+    <b>Score</b> <span id="scoreNow2">0</span>/<span id="scoreAttempted2">0</span> • <span id="scorePct2">0</span>%
+  </div>
+
+<script>
+const RAW = {"title": "iGCSE Mechanisms Knowledge quiz", "subtitle": "40 questions • row-locked images + facts • labelled options • instant feedback • live score", "questions": [{"kind": "mcq", "img": "images/pear_oval_cam_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Pear / Oval Cam"}, {"label": "", "text": "Idler Gear System"}, {"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Ratchet and Pawl"}], "correct": [0], "why": "Large Dwell, short rise and fall Motion"}, {"kind": "mcq", "img": "images/cam_and_follower_general_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Cam and Follower (General)"}, {"label": "", "text": "Sprocket and Chain"}, {"label": "", "text": "Bell Crank Mechanism"}, {"label": "", "text": "Compound Gear"}], "correct": [0], "why": "• Converts rotary to reciprocating motion\n• Output motion depends on cam shape"}, {"kind": "mcq", "img": "images/helical_cut_gears_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Bell Crank Mechanism"}, {"label": "", "text": "Sprocket and Chain"}, {"label": "", "text": "Rack and Pinion"}, {"label": "", "text": "Helical cut gears"}], "correct": [3], "why": "Change direction of rotation\nChange Speed or torque between rotating shafts"}, {"kind": "multi", "img": "images/reverse_motion_linkage_z_linkage_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"}, {"label": "Used In", "text": "• Engines (open and close the valves)\n• Automated machinery\n*Mechanical toys"}, {"label": "Special or Unique Features", "text": "Like any lever, the distance moved or force generated depends on the position of the fulcrum relative to load and effort."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts rotary into oscillating motion"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Changes a pull force into a pushing force or vice versa"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"}], "correct": [2, 4], "why": "Answer: Reverse Motion linkage (Z Linkage)"}, {"kind": "multi", "img": "images/crank_and_slotted_lever_mechanism_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts rotary into oscillating motion"}, {"label": "Used In", "text": "Clocks\nHigh torque or speed reduction Gearboxes"}, {"label": "Special or Unique Features", "text": "The linear distance moved = Pi x Diameter of the pinion gear"}, {"label": "Special or Unique Features", "text": "Doesn’t slip.\nChain can also drive gears if needed\nInput and output gears rotate the same direction"}, {"label": "Special or Unique Features", "text": "The position of the pivot of the lever affects the amount (angle) of oscillating motion produced)"}, {"label": "Special or Unique Features", "text": "Smooth and quiet drive.\nCannot be back driven which is a useful safety feature for thin"}], "correct": [0, 4], "why": "Answer: crank and Slotted lever mechanism"}, {"kind": "mcq", "img": "images/crank_and_slider_2.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Reverse Motion linkage (Z Linkage)"}, {"label": "", "text": "Crank and Slider"}, {"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Pear / Oval Cam"}], "correct": [1], "why": "• Converts rotary to reciprocating motion, or vice versa."}, {"kind": "mcq", "img": "images/lead_screw_mechanism_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Simple 1st Class lever"}, {"label": "", "text": "crank and Slotted lever mechanism"}, {"label": "", "text": "Crank and Slider"}, {"label": "", "text": "Lead Screw Mechanism"}], "correct": [3], "why": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"}, {"kind": "multi", "img": "images/idler_gear_system_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Special or Unique Features", "text": "Has no effect on overall ratio of gears if placed between 2 other gears. Only preserves direction of rotation"}, {"label": "Used In", "text": "Bell ringing systems"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Preserve Rotary Motion direction between input and output of a gear box"}, {"label": "Used In", "text": "Car gear boxes or anywhere where noisy gears are undesirable"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Constant speed output of follower"}, {"label": "Special or Unique Features", "text": "Doesn’t slip.\nChain can also drive gears if needed\nInput and output gears rotate the same direction"}], "correct": [0, 2], "why": "Answer: Idler Gear System"}, {"kind": "mcq", "img": "images/snail_drop_cam_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Spur Gear"}, {"label": "", "text": "Snail / Drop Cam"}, {"label": "", "text": "crank and Slotted lever mechanism"}, {"label": "", "text": "Cam and Follower (General)"}], "correct": [1], "why": "Gradual Rise, Sudden Fall motion of follower"}, {"kind": "multi", "img": "images/bevel_mitre_gear_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Special or Unique Features", "text": "Smooth and quiet drive.\nCannot be back driven which is a useful safety feature for thin"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Rotary motion changes through 90°\nLarge speed reduction\n and very high torque output in a compact space"}, {"label": "Used In", "text": "Bell ringing systems"}, {"label": "Special or Unique Features", "text": "Produces a higher gear ratio in smaller physical footprint than using just spur gears joined in a line."}, {"label": "Special or Unique Features", "text": "• Conical shaped gears\n• Teeth cut at an angle."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"}], "correct": [4, 5], "why": "Answer: Bevel / Mitre Gear"}, {"kind": "multi", "img": "images/crank_and_slider_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion between parallel shafts that are a large distance apart"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Change direction of rotation\nChange Speed or torque between rotating shafts"}, {"label": "Special or Unique Features", "text": "Like any lever, the distance moved or force generated depends on the position of the fulcrum relative to load and effort."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to reciprocating motion, or vice versa."}, {"label": "Used In", "text": "Motor gearboxes that require high torque, low speed\nLifts, winches, hoists"}, {"label": "Special or Unique Features", "text": "In an car engine, it converts reciprocating to rotary, In an air or water pump, it converts rotary to reciprocating."}], "correct": [3, 5], "why": "Answer: Crank and Slider"}, {"kind": "multi", "img": "images/compound_gear_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts linear motion through 90 degrees"}, {"label": "Special or Unique Features", "text": "Produces a higher gear ratio in smaller physical footprint than using just spur gears joined in a line."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Two or more gears fixed to same shaft\nMultiplies torque or speed significantly compared to single set of gears"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to reciprocating motion, or vice versa."}, {"label": "Special or Unique Features", "text": "• Conical shaped gears\n• Teeth cut at an angle."}, {"label": "Special or Unique Features", "text": "They are quieter than straight cut, though not as strong."}], "correct": [1, 2], "why": "Answer: Compound Gear"}, {"kind": "mcq", "img": "images/eccentric_off_centre_cam_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Crank and Slider"}, {"label": "", "text": "Bell Crank Mechanism"}, {"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Eccentric / Off centre Cam"}], "correct": [3], "why": "Constant speed output of follower"}, {"kind": "multi", "img": "images/snail_drop_cam_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Special or Unique Features", "text": "Can be both round, or straight in design depending on application."}, {"label": "Used In", "text": "• Engines (open and close the valves)\n• Automated machinery\n*Mechanical toys"}, {"label": "Special or Unique Features", "text": "Has no effect on overall ratio of gears if placed between 2 other gears. Only preserves direction of rotation"}, {"label": "Special or Unique Features", "text": "Different types of follower include roller, mushroom, knife edge, flat, point and have different levels of accuracy and friction.\nAlways draw guides!"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Gradual Rise, Sudden Fall motion of follower"}, {"label": "Used In", "text": "Bell ringing systems"}], "correct": [1, 4], "why": "Answer: Snail / Drop Cam"}, {"kind": "mcq", "img": "images/worm_and_worm_gear_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Reverse Motion linkage (Z Linkage)"}, {"label": "", "text": "Crank and Slider"}, {"label": "", "text": "Worm and Worm Gear"}, {"label": "", "text": "Compound Gear"}], "correct": [2], "why": "Rotary motion changes through 90°\nLarge speed reduction\n and very high torque output in a compact space"}, {"kind": "multi", "img": "images/eccentric_off_centre_cam_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Special or Unique Features", "text": "If the load is nearer to the fulcrum than the effort, this increases Mechanical advantage"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Constant speed output of follower"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Gradual Rise, Sudden Fall motion of follower"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Keeps two objects parallel at all times"}], "correct": [1], "why": "Answer: Eccentric / Off centre Cam"}, {"kind": "multi", "img": "images/sprocket_and_chain_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts linear motion through 90 degrees"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion between parallel shafts that are a large distance apart"}, {"label": "Used In", "text": "Windscreen wipers\nSewing machine mechanism (with additions)"}, {"label": "Special or Unique Features", "text": "The position of the pivot of the lever affects the amount (angle) of oscillating motion produced)"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Gradual Rise, Sudden Fall motion of follower"}, {"label": "Special or Unique Features", "text": "Doesn’t slip.\nChain can also drive gears if needed\nInput and output gears rotate the same direction"}], "correct": [1, 5], "why": "Answer: Sprocket and Chain"}, {"kind": "multi", "img": "images/lead_screw_mechanism_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"}, {"label": "Used In", "text": "Gearboxes where the direction of rotation needs to be preserved"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Gradual Rise, Sudden Fall motion of follower"}, {"label": "Used In", "text": "• Hand drills\n• Differential gears in car axles.\n• Right-angle drives"}, {"label": "Special or Unique Features", "text": "Generally only one-way (cannot be back driven).This is useful as a safety mechanism, or for applying constant torque that doesn’t slip (e.g. a bench vice)"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"}], "correct": [0, 4], "why": "Answer: Lead Screw Mechanism"}, {"kind": "multi", "img": "images/simple_1st_class_lever_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Changes distance moved, or force between effort and load depending on position of fulcrum"}, {"label": "Special or Unique Features", "text": "If the load is nearer to the fulcrum than the effort, this increases Mechanical advantage"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Transfers rotary motion between parallel shafts\nCan be used to change speed or torque of rotating shafts\n Reverses direction of rotation"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Large Dwell, short rise and fall Motion"}, {"label": "Used In", "text": "• Bicycles\n• Motorcycles\n• Industrial conveyors"}], "correct": [0, 1], "why": "Answer: Simple 1st Class lever"}, {"kind": "mcq", "img": "images/ratchet_and_pawl_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Simple 1st Class lever"}, {"label": "", "text": "Helical cut gears"}, {"label": "", "text": "Ratchet and Pawl"}, {"label": "", "text": "Bell Crank Mechanism"}], "correct": [2], "why": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"}, {"kind": "mcq", "img": "images/reverse_motion_linkage_z_linkage_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Eccentric / Off centre Cam"}, {"label": "", "text": "Cam and Follower (General)"}, {"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Reverse Motion linkage (Z Linkage)"}], "correct": [3], "why": "Changes a pull force into a pushing force or vice versa"}, {"kind": "mcq", "img": "images/parallel_motion_linkage_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Bell Crank Mechanism"}, {"label": "", "text": "Helical cut gears"}, {"label": "", "text": "Spur Gear"}, {"label": "", "text": "Parallel Motion Linkage"}], "correct": [3], "why": "Keeps two objects parallel at all times"}, {"kind": "multi", "img": "images/ratchet_and_pawl_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Used In", "text": "• Engines (open and close the valves)\n• Automated machinery\n*Mechanical toys"}, {"label": "Used In", "text": "Gearboxes where the direction of rotation needs to be preserved"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Change direction of rotation\nChange Speed or torque between rotating shafts"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Changes a pull force into a pushing force or vice versa"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"}, {"label": "Special or Unique Features", "text": "Can be both round, or straight in design depending on application."}], "correct": [4, 5], "why": "Answer: Ratchet and Pawl"}, {"kind": "mcq", "img": "images/bell_crank_mechanism_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Bell Crank Mechanism"}, {"label": "", "text": "Lead Screw Mechanism"}, {"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Crank and Slider"}], "correct": [0], "why": "Converts linear motion through 90 degrees"}, {"kind": "mcq", "img": "images/compound_gear_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Idler Gear System"}, {"label": "", "text": "Spur Gear"}, {"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Compound Gear"}], "correct": [3], "why": "Two or more gears fixed to same shaft\nMultiplies torque or speed significantly compared to single set of gears"}, {"kind": "multi", "img": "images/bell_crank_mechanism_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to linear motion\n• High mechanical advantage and output torque.\n• Very Slow linear movement"}, {"label": "Used In", "text": "Bell ringing systems"}, {"label": "Used In", "text": "• Bicycles\n• Motorcycles\n• Industrial conveyors"}, {"label": "Used In", "text": "Scissors\nCrowbar,\nUsing a screwdriver to pry open a tin of pain."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to linear motion\n• Can also convert linear to rotary motion.\n• Can increase force depending on gear size"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts linear motion through 90 degrees"}], "correct": [1, 5], "why": "Answer: Bell Crank Mechanism"}, {"kind": "multi", "img": "images/rack_and_pinion_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Changes distance moved, or force between effort and load depending on position of fulcrum"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to linear motion\n• Can also convert linear to rotary motion.\n• Can increase force depending on gear size"}, {"label": "Special or Unique Features", "text": "The linear distance moved = Pi x Diameter of the pinion gear"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to reciprocating motion\n• Output motion depends on cam shape"}, {"label": "Used In", "text": "• Vices\n• Car jacks\n• 3D printers Z axis"}], "correct": [1, 2], "why": "Answer: Rack and Pinion"}, {"kind": "multi", "img": "images/worm_and_worm_gear_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts rotary into oscillating motion"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Converts linear motion through 90 degrees"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Transfers rotary motion between parallel shafts\nCan be used to change speed or torque of rotating shafts\n Reverses direction of rotation"}, {"label": "Special or Unique Features", "text": "Smooth and quiet drive.\nCannot be back driven which is a useful safety feature for thin"}, {"label": "Used In", "text": "• Vices\n• Car jacks\n• 3D printers Z axis"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Rotary motion changes through 90°\nLarge speed reduction\n and very high torque output in a compact space"}], "correct": [3, 5], "why": "Answer: Worm and Worm Gear"}, {"kind": "multi", "img": "images/cam_and_follower_general_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Used In", "text": "Windscreen wipers\nSewing machine mechanism (with additions)"}, {"label": "Special or Unique Features", "text": "Different types of follower include roller, mushroom, knife edge, flat, point and have different levels of accuracy and friction.\nAlways draw guides!"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Changes a pull force into a pushing force or vice versa"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Converts rotary to reciprocating motion\n• Output motion depends on cam shape"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Gradual Rise, Sudden Fall motion of follower"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Keeps two objects parallel at all times"}], "correct": [1, 3], "why": "Answer: Cam and Follower (General)"}, {"kind": "mcq", "img": "images/simple_1st_class_lever_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Rack and Pinion"}, {"label": "", "text": "Simple 1st Class lever"}, {"label": "", "text": "crank and Slotted lever mechanism"}, {"label": "", "text": "Lead Screw Mechanism"}], "correct": [1], "why": "Changes distance moved, or force between effort and load depending on position of fulcrum"}, {"kind": "mcq", "img": "images/spur_gear_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Ratchet and Pawl"}, {"label": "", "text": "Spur Gear"}, {"label": "", "text": "Cam and Follower (General)"}, {"label": "", "text": "Rack and Pinion"}], "correct": [1], "why": "Transfers rotary motion between parallel shafts\nCan be used to change speed or torque of rotating shafts\n Reverses direction of rotation"}, {"kind": "multi", "img": "images/helical_cut_gears_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Special or Unique Features", "text": "They are quieter than straight cut, though not as strong."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Keeps two objects parallel at all times"}, {"label": "Special or Unique Features", "text": "Smooth and quiet drive.\nCannot be back driven which is a useful safety feature for thin"}, {"label": "Used In", "text": "Trellis doors on elevators, Car Jack, Scissor lift."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Change direction of rotation\nChange Speed or torque between rotating shafts"}], "correct": [0, 5], "why": "Answer: Helical cut gears"}, {"kind": "multi", "img": "images/spur_gear_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Constant speed output of follower"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Changes distance moved, or force between effort and load depending on position of fulcrum"}, {"label": "Special or Unique Features", "text": "Don’t slip like pulleys or belts.\nUsually straight cut gears"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Transfers rotary motion between parallel shafts\nCan be used to change speed or torque of rotating shafts\n Reverses direction of rotation"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Two or more gears fixed to same shaft\nMultiplies torque or speed significantly compared to single set of gears"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"}], "correct": [2, 3], "why": "Answer: Spur Gear"}, {"kind": "multi", "img": "images/pear_oval_cam_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Allows motion in one direction only\n• Prevents reverse motion\n• Converts rotary to intermittent oscillating motion"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Gradual Rise, Sudden Fall motion of follower"}, {"label": "Used In", "text": "• Gearboxes\n• Clocks\n• Power tools\n• Conveyor drives\nAll sorts of machinery"}, {"label": "Used In", "text": "• Engines (open and close the valves)\n• Automated machinery\n*Mechanical toys"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Large Dwell, short rise and fall Motion"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Keeps two objects parallel at all times"}], "correct": [3, 4], "why": "Answer: Pear / Oval Cam"}, {"kind": "mcq", "img": "images/sprocket_and_chain_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "crank and Slotted lever mechanism"}, {"label": "", "text": "Sprocket and Chain"}, {"label": "", "text": "Compound Gear"}], "correct": [2], "why": "• Transfers rotary motion between parallel shafts that are a large distance apart"}, {"kind": "mcq", "img": "images/crank_and_slotted_lever_mechanism_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Parallel Motion Linkage"}, {"label": "", "text": "Crank and Slider"}, {"label": "", "text": "Lead Screw Mechanism"}, {"label": "", "text": "crank and Slotted lever mechanism"}], "correct": [3], "why": "Converts rotary into oscillating motion"}, {"kind": "mcq", "img": "images/idler_gear_system_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Reverse Motion linkage (Z Linkage)"}, {"label": "", "text": "Rack and Pinion"}, {"label": "", "text": "Bevel / Mitre Gear"}, {"label": "", "text": "Idler Gear System"}], "correct": [3], "why": "Preserve Rotary Motion direction between input and output of a gear box"}, {"kind": "multi", "img": "images/parallel_motion_linkage_1.png", "q": "Which statements apply to this mechanism? (Select ALL that apply)", "opts": [{"label": "Special or Unique Features", "text": "The linear distance moved = Pi x Diameter of the pinion gear"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Constant speed output of follower"}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "• Transfers rotary motion between parallel shafts that are a large distance apart"}, {"label": "Special or Unique Features", "text": "Must be fairly"}, {"label": "Special or Unique Features", "text": "They are quieter than straight cut, though not as strong."}, {"label": "Motion, Speed, Torque, Distance, Force Changes / Conversion", "text": "Keeps two objects parallel at all times"}], "correct": [3, 5], "why": "Answer: Parallel Motion Linkage"}, {"kind": "mcq", "img": "images/bevel_mitre_gear_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Sprocket and Chain"}, {"label": "", "text": "Helical cut gears"}, {"label": "", "text": "crank and Slotted lever mechanism"}, {"label": "", "text": "Bevel / Mitre Gear"}], "correct": [3], "why": "• Transfers rotary motion through 90°, or other angles depending on angle of teeth\n• Can increase or decrease speed and torque between rotating shafters"}, {"kind": "mcq", "img": "images/rack_and_pinion_1.png", "q": "What mechanism is shown?", "opts": [{"label": "", "text": "Ratchet and Pawl"}, {"label": "", "text": "Pear / Oval Cam"}, {"label": "", "text": "Reverse Motion linkage (Z Linkage)"}, {"label": "", "text": "Rack and Pinion"}], "correct": [3], "why": "• Converts rotary to linear motion\n• Can also convert linear to rotary motion.\n• Can increase force depending on gear size"}]};
+
+document.getElementById("title").textContent = "iGCSE Design Engineering & Technology — Mechanisms: Types & Uses";
+document.getElementById("subtitle").textContent = RAW.subtitle;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function escapeHtml(str) {
+  return (str || "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+
+// --- Scoring state ---
+let attempted = 0;
+let correct = 0;
+const status = {}; // per question: {attempted, correct}
+
+function updateScoreUI(totalQuestions) {
+  const remaining = totalQuestions - attempted;
+  const pct = attempted === 0 ? 0 : Math.round((correct / attempted) * 100);
+
+  // Header
+  const nowEl = document.getElementById("scoreNow");
+  const attEl = document.getElementById("scoreAttempted");
+  const pctEl = document.getElementById("scorePct");
+  const remEl = document.getElementById("scoreRemaining");
+  if (nowEl) nowEl.textContent = correct;
+  if (attEl) attEl.textContent = attempted;
+  if (pctEl) pctEl.textContent = pct;
+  if (remEl) remEl.textContent = remaining;
+
+  // Floating box
+  const floatEl = document.getElementById("scoreFloat");
+  if (!floatEl) return;
+
+  if (remaining === 0 && attempted > 0) {
+    floatEl.innerHTML = `<b>Final score</b> ${correct}/${attempted} • ${pct}%`;
+  } else {
+    floatEl.innerHTML = `<b>Score</b> ${correct}/${attempted} • ${pct}%`;
+  }
+}
+
+function buildQuiz() {
+  attempted = 0;
+  correct = 0;
+  for (const k in status) delete status[k];
+
+  const qs = shuffle(RAW.questions);
+  updateScoreUI(qs.length);
+
+  const quizEl = document.getElementById("quiz");
+  quizEl.innerHTML = "";
+
+  qs.forEach((q, idx) => {
+    const optObjs = q.opts.map((o, i) => ({ o, isCorrect: q.correct.includes(i) }));
+    const shuffled = shuffle(optObjs);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const qid = `q_${idx}`;
+    status[qid] = { attempted:false, correct:false };
+
+    const optWrapId = `opts_${qid}`;
+
+    card.innerHTML = `
+      <div class="qhead">
+        <div class="qnum">Q${idx+1}. ${escapeHtml(q.q)}</div>
+        <div class="pill">${q.kind === "mcq" ? "ID" : "STATEMENTS"}</div>
+      </div>
+
+      <div class="prompt">
+        ${q.img ? `<img src="https://raw.githubusercontent.com/WellyDET/Mechanisms_Types_-_Uses/b8f8a318108737515b2c326eb0f48598a707630d/${q.img}" alt="Prompt image"/>` : `<div class="muted">No image provided for this row.</div>`}
+      </div>
+
+      <div class="opts" id="${optWrapId}"></div>
+
+      <div class="actions">
+        <button id="check_${qid}">Check answer</button>
+        <button class="secondary" id="reset_${qid}">Reset</button>
+      </div>
+
+      <div class="feedback" id="fb_${qid}"></div>
+
+      <details style="margin-top:10px;">
+        <summary class="muted">Why? (teacher hint)</summary>
+        <div class="muted" style="margin-top:6px;">${escapeHtml(q.why || "")}</div>
+      </details>
+    `;
+
+    const optsEl = card.querySelector("#" + optWrapId);
+
+    shuffled.forEach((wrap, oi) => {
+      const o = wrap.o;
+      const optId = `${qid}_opt_${oi}`;
+      const lab = document.createElement("label");
+      lab.className = "opt";
+      lab.setAttribute("for", optId);
+
+      const titleHtml = (o.label && o.label.trim().length) ? `<div class="optTitle">${escapeHtml(o.label)}</div>` : ``;
+      const textHtml  = `<div class="optText">${escapeHtml(o.text)}</div>`;
+
+      lab.innerHTML = `
+        <input type="${q.kind === "mcq" ? "radio" : "checkbox"}"
+               name="${qid}"
+               id="${optId}"
+               data-correct="${wrap.isCorrect ? "1" : "0"}" />
+        <div>${titleHtml}${textHtml}</div>
+      `;
+      optsEl.appendChild(lab);
+    });
+
+    const fb = card.querySelector("#fb_" + qid);
+    const btnCheck = card.querySelector("#check_" + qid);
+    const btnReset = card.querySelector("#reset_" + qid);
+
+    function reset() {
+      // If already checked, roll back score contribution
+      if (status[qid] && status[qid].attempted) {
+        attempted -= 1;
+        if (status[qid].correct) correct -= 1;
+        status[qid] = { attempted:false, correct:false };
+        updateScoreUI(qs.length);
+      }
+
+      fb.textContent = "";
+      fb.className = "feedback";
+      card.querySelectorAll("label.opt").forEach(l => l.classList.remove("correct","wrong"));
+      card.querySelectorAll("input").forEach(inp => inp.checked = false);
+      btnCheck.disabled = false;
+    }
+
+    btnReset.addEventListener("click", reset);
+
+    btnCheck.addEventListener("click", () => {
+      const inputs = Array.from(card.querySelectorAll("input"));
+      const labels = Array.from(card.querySelectorAll("label.opt"));
+
+      let allGood = true;
+      inputs.forEach((inp, i) => {
+        const should = inp.dataset.correct === "1";
+        const chose = inp.checked;
+        if (should !== chose) allGood = false;
+      });
+
+      // Update score only first time
+      if (status[qid] && !status[qid].attempted) {
+        status[qid].attempted = true;
+        status[qid].correct = allGood;
+        attempted += 1;
+        if (allGood) correct += 1;
+        updateScoreUI(qs.length);
+      }
+
+      inputs.forEach((inp, i) => {
+        const should = inp.dataset.correct === "1";
+        const chose = inp.checked;
+        if (should) labels[i].classList.add("correct");
+        if (chose && !should) labels[i].classList.add("wrong");
+      });
+
+      if (allGood) {
+        fb.textContent = "✅ Correct!";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "❌ Not quite — correct options are highlighted in green.";
+        fb.className = "feedback bad";
+      }
+      btnCheck.disabled = true;
+    });
+
+    quizEl.appendChild(card);
+  });
+}
+
+buildQuiz();
+
+document.getElementById("btnNew").addEventListener("click", () => buildQuiz());
+
+document.getElementById("btnReveal").addEventListener("click", () => {
+  const ok = confirm("Teacher mode: reveal correct answers on all questions?");
+  if (!ok) return;
+  document.querySelectorAll("input[data-correct='1']").forEach(inp => { inp.checked = true; });
+});
+</script>
+</body>
+</html>
