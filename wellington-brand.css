@@ -24,3 +24,17 @@ progress{accent-color:var(--wc-ink)!important}
 .feedback.good,.feedback.bad{color:var(--wc-ink)!important}.feedback.good{background:var(--wc-blue)!important;border-color:var(--wc-ink)!important}.feedback.bad{background:var(--wc-light)!important;border-left:5px solid var(--wc-orange)!important}.feedback.good strong{color:var(--wc-ink)!important}
 @media(max-width:600px){header .college-brand{max-width:135px!important}.wc-identity{font-size:12px!important}}
 @media print{body{background:white!important}}
+
+/* Compact quiz banner — standard December 2026. Landing pages have no return link. */
+header:has(a[href="index.html"]){position:relative;display:flex;align-items:center;padding:10px 16px!important;gap:12px!important;margin-bottom:8px!important}
+header:has(a[href="index.html"])>div:first-child{flex:1;min-width:0}
+header:has(a[href="index.html"]) .wc-identity{font-size:11px!important;line-height:1.2;margin:0 0 4px!important;padding-right:0;max-width:calc(50% - 100px)}
+header:has(a[href="index.html"]) h1{font-size:clamp(19px,2.4vw,29px)!important;line-height:1.15;margin:4px 0!important}
+header:has(a[href="index.html"]) p{font-size:13px!important;line-height:1.3;margin:3px 0!important}
+header:has(a[href="index.html"]) .college-brand{max-width:170px!important}
+header:has(a[href="index.html"]) a[href="index.html"]{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--wc-yellow)!important;color:var(--wc-ink)!important;border:1px solid var(--wc-ink)!important;border-radius:8px;padding:8px 18px!important;margin:0!important;font:700 14px 'Euclid Circular A',Aptos,Arial,sans-serif!important;text-decoration:none;z-index:1}
+header:has(a[href="index.html"]) a[href="index.html"]:hover{background:var(--wc-blue)!important}
+@media(max-width:800px){header:has(a[href="index.html"]){padding-top:51px!important}header:has(a[href="index.html"]) .wc-identity{max-width:none}header:has(a[href="index.html"]) .college-brand{max-width:125px!important}}
+@media print{header a[href="index.html"]{display:none!important}}
+/* Preserve the whole mechanism within the available viewport where practical. */
+@media(min-width:801px){#quizMain #drawing svg{height:clamp(190px,38vh,390px)!important}}
