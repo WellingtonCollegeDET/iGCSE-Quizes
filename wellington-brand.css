@@ -1,0 +1,26 @@
+/* Wellington College May 2026 — approved quiz branding */
+:root{--wc-orange:#F27D00;--wc-blue:#A6D6C9;--wc-yellow:#F7D117;--wc-grey:#B9B9B9;--wc-light:#EEEEEE;--wc-ink:#101010}
+body{font-family:'Euclid Circular A',Aptos,Arial,sans-serif!important;color:var(--wc-ink);background:var(--wc-light);letter-spacing:-.01em}
+button,input,select,textarea,.quiz-home-link{font-family:'Euclid Circular A',Aptos,Arial,sans-serif!important}
+h1,h2,h3{letter-spacing:-.02em;font-weight:600}
+header{background:white!important;color:var(--wc-ink)!important;border-bottom:6px solid transparent!important;border-image:linear-gradient(to right,#F27D00 0 33.333%,#A6D6C9 33.333% 66.666%,#F7D117 66.666% 100%) 1!important}
+header h1,header p,header small,header .eyebrow,header a,.college-brand{color:var(--wc-ink)!important}
+header .eyebrow,header small{letter-spacing:-.01em}
+header .wc-identity{font-size:13px;line-height:1.35;font-weight:600;margin:4px 0 6px;letter-spacing:-.01em}
+header .wc-identity span{display:block;font-weight:400}
+header .college-brand{max-width:210px;flex-shrink:0}
+header .college-brand img{background:white!important;object-fit:contain;max-width:100%!important;height:auto!important;width:210px!important;padding:0!important;border-radius:0!important}
+header .quiz-home-link{background:white!important;border:1px solid var(--wc-grey)!important;color:var(--wc-ink)!important}
+header .quiz-home-link:hover{background:var(--wc-light)!important}
+button.action:not(.secondary),button.purple,button#check,button#followcheck,button#mark,button#next,button#nextPart2,button#showAnswers,button#show,button#familyshow,button#openHelp,button#labBackBottom,button#copyAnswers,button#familymark,.launch{background:var(--wc-yellow)!important;color:var(--wc-ink)!important;border-color:var(--wc-ink)}
+button.secondary,button#hint,button#followhint,button#reveal,button#followreveal,button#labPlay,button#labBack,button#newtype,button#motionToggle,button#reset,button#retry{background:var(--wc-blue)!important;color:var(--wc-ink)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--wc-ink)!important}
+progress{accent-color:var(--wc-ink)!important}
+.progress span,.track div{background:var(--wc-ink)!important}
+.topicgroup h3{background:var(--wc-blue)!important;color:var(--wc-ink)!important;border-bottom-color:var(--wc-ink)!important}
+.quiz{border-top-color:var(--wc-orange)!important}.quiz:nth-child(3n+2){border-top-color:var(--wc-blue)!important}.quiz:nth-child(3n){border-top-color:var(--wc-yellow)!important}
+.symbol{background:var(--wc-light)!important;color:var(--wc-ink)!important}
+.topicnav a{border-left-color:var(--wc-orange)!important}
+.feedback.good,.feedback.bad{color:var(--wc-ink)!important}.feedback.good{background:var(--wc-blue)!important;border-color:var(--wc-ink)!important}.feedback.bad{background:var(--wc-light)!important;border-left:5px solid var(--wc-orange)!important}.feedback.good strong{color:var(--wc-ink)!important}
+@media(max-width:600px){header .college-brand{max-width:135px!important}.wc-identity{font-size:12px!important}}
+@media print{body{background:white!important}}
